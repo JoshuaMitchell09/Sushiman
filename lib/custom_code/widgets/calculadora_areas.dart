@@ -17,14 +17,10 @@ class CalculadoraAreas extends StatefulWidget {
     super.key,
     this.width,
     this.height,
-    this.unidad,
   });
 
   final double? width;
   final double? height;
-
-  /// Unidad de longitud inicial (por ejemplo "cm" o "m"). Por defecto "cm".
-  final String? unidad;
 
   @override
   State<CalculadoraAreas> createState() => _CalculadoraAreasState();
@@ -46,7 +42,7 @@ class _CalculadoraAreasState extends State<CalculadoraAreas> {
   static final RegExp _formatoNumero = RegExp(r'^-?(\d+([.,]\d*)?|[.,]\d+)$');
 
   _Figura _figura = _Figura.cuadrado;
-  late String _unidad;
+  String _unidad = 'cm';
 
   final Map<String, TextEditingController> _controladores = {
     'lado': TextEditingController(),
@@ -58,13 +54,6 @@ class _CalculadoraAreasState extends State<CalculadoraAreas> {
 
   double? _resultado;
   String? _formula;
-
-  @override
-  void initState() {
-    super.initState();
-    final inicial = widget.unidad?.trim();
-    _unidad = (inicial == null || inicial.isEmpty) ? 'cm' : inicial;
-  }
 
   @override
   void dispose() {
@@ -316,8 +305,7 @@ class _CalculadoraAreasState extends State<CalculadoraAreas> {
                   ),
                 ),
                 DropdownButton<String>(
-                  value: _unidades.contains(_unidad) ? _unidad : null,
-                  hint: Text(_unidad),
+                  value: _unidad,
                   underline: const SizedBox.shrink(),
                   items: _unidades
                       .map((u) => DropdownMenuItem(
